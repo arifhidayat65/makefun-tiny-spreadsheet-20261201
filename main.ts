@@ -11,7 +11,7 @@ function V(a,b){if(typeof a==='number')return a<b?-1:a>b?1:0;if(typeof a==='stri
 const z=v=>typeof v==='number'?0:typeof v==='string'?'':false,RK={number:0,string:1,boolean:2};
 function Q(a,b,op){if(a===null)a=z(b);if(b===null)b=z(a);const ra=RK[typeof a],rb=RK[typeof b],k=ra!==rb?ra<rb?-1:1:V(a,b);return op==='='?k===0:op==='<>'?k!==0:op==='<'?k<0:op==='>'?k>0:op==='<='?k<=0:k>=0;}
 function L(val,get,len,ty){const tv=typeof val;let best=-1;for(let i=0;i<len;i++){const c=get(i);if(c===null||isE(c)||typeof c!==tv)continue;const k=V(c,val);if(ty===0){if(k===0)return i;}else if(ty===1){if(k>0)break;best=i;}else{if(k<0)break;best=i;}}return best;}
-function Z(s){return s.match(/\d+\.?\d*|"[^"]*"|\$?[A-Za-z]+\$?\d*|<=|>=|<>|[<>=&+\-*/^%(),:]/g);}
+function Z(s){return s.match(/\d+\.?\d*|\.\d+|"[^"]*"|\$?[A-Za-z]+\$?\d*|<=|>=|<>|[<>=&+\-*/^%(),:]/g);}
 const PR={'=':1,'<':1,'>':1,'&':2,'+':3,'-':3,'*':4,'/':4,'^':5};
 function P(t){
   let p=0;
